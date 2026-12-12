@@ -157,7 +157,9 @@
                 "orderAwayLoaded": false,
                 "orderEmpties": false,
                 "name": "Captive Scott Tie Service Stock",
-                "trackSpans": []
+                "trackSpans": [
+                  "cst-ties"
+                ]
               },
               "ties": {
                 "kind": "IndustrySeller",

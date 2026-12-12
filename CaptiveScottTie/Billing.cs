@@ -72,7 +72,8 @@ namespace CaptiveScottTie
         }
     }
 
-    // The plant's tie stock is held by a loader with no track of its own, so it shouldn't be
+    // The plant's tie stock is held by a loader that only stores ties (it shares the tie track so the
+    // game doesn't warn about a part with no track), so it shouldn't be
     // offered as a "Captive service" destination (that would load cars for free).
     [HarmonyPatch(typeof(IndustryLoaderBase), nameof(IndustryLoaderBase.EnumerateAutoDestinations))]
     internal static class StockMenuPatch
