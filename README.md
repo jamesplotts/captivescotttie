@@ -9,6 +9,8 @@ It adds two spurs at the plant, between its south track and the main line, branc
 
 The plant turns logs into ties at about **two log cars for one flatcar of ties** (half the logs' weight comes out as ties; a gondola holds about twice what a flatcar does, so it takes four or five log cars). It works through up to eight log cars a day and holds up to six log cars' worth and about nine flatcars of ties in stock.
 
+The ties are treated with the **Scott Tie Plant's own creosote**, at the plant's own rate (about 2,300 gallons for a full day's captive ties, roughly an eighth more than the plant uses on its own). The plant orders creosote tank cars to its C1 track as usual, so it just orders a little more often. If the plant's creosote runs dry, captive tie making stops until the next tank car is unloaded.
+
 It only runs on what you bring: it never orders log cars or empties, and never sends cars away. Unloaded log cars stay put for you to collect, and a filled tie car is left on the track with no waybill, ready for you to take where the ties are needed.
 
 ## Billing

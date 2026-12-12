@@ -137,6 +137,10 @@
                   {
                     "loadId": "rr/logs",
                     "unitsPerDay": 396000.0
+                  },
+                  {
+                    "loadId": "rr/creosote",
+                    "unitsPerDay": 2310.0
                   }
                 ],
                 "outputTerms": [
