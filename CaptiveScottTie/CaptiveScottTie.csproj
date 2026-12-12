@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CaptiveScottTie</AssemblyName>
+    <RootNamespace>CaptiveScottTie</RootNamespace>
+    <!-- The game's 0Harmony.dll is built for 4.8. -->
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameAssembly Include="Railroader.Modding" />
+    <GameAssembly Include="Railroader" />
+    <GameAssembly Include="Core" />
+    <GameAssembly Include="UnityEngine" />
+    <GameAssembly Include="UnityEngine.CoreModule" />
+    <GameAssembly Include="UnityEngine.IMGUIModule" />
+    <GameAssembly Include="UnityEngine.TextRenderingModule" />
+    <GameAssembly Include="UnityEngine.AudioModule" />
+    <GameAssembly Include="UnityEngine.InputLegacyModule" />
+    <GameAssembly Include="Newtonsoft.Json" />
+    <GameAssembly Include="netstandard" />
+    <GameAssembly Include="KeyValue.Runtime" />
+    <GameAssembly Include="0Harmony" />
+    <GameAssembly Include="Unity.TextMeshPro" />
+    <GameAssembly Include="UnityEngine.UI" />
+    <GameAssembly Include="UnityEngine.UIModule" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackExtra Include="../Scripts/Data.rl" TargetPath="Scripts/Data.rl" />
+    <PackExtra Include="../Data/Map.json" TargetPath="Data/Map.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

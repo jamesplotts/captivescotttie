@@ -1,0 +1,178 @@
+{
+  "graph": {
+    "nodes": {
+      "jamesplotts/cst/c1": {
+        "position": [
+          23764.298,
+          615.11,
+          -948.213
+        ],
+        "rotation": [
+          0.0,
+          269.0,
+          0.0
+        ]
+      },
+      "jamesplotts/cst/sw2": {
+        "position": [
+          23709.676,
+          614.5,
+          -954.654
+        ],
+        "rotation": [
+          0.0,
+          257.55,
+          0.0
+        ]
+      },
+      "jamesplotts/cst/ties-end": {
+        "position": [
+          23616.91,
+          614.48,
+          -975.135
+        ],
+        "rotation": [
+          0.0,
+          257.55,
+          0.0
+        ]
+      },
+      "jamesplotts/cst/logs-1": {
+        "position": [
+          23652.048,
+          614.48,
+          -962.666
+        ],
+        "rotation": [
+          0.0,
+          257.55,
+          0.0
+        ]
+      },
+      "jamesplotts/cst/logs-end": {
+        "position": [
+          23564.165,
+          614.48,
+          -982.069
+        ],
+        "rotation": [
+          0.0,
+          257.55,
+          0.0
+        ]
+      }
+    },
+    "segments": {
+      "jamesplotts/cst/lead": {
+        "a": "N7j8",
+        "b": "jamesplotts/cst/c1",
+        "groupId": "sy-db",
+        "speedLimit": 10
+      },
+      "jamesplotts/cst/lead2": {
+        "a": "jamesplotts/cst/c1",
+        "b": "jamesplotts/cst/sw2",
+        "groupId": "sy-db",
+        "speedLimit": 10
+      },
+      "jamesplotts/cst/ties": {
+        "a": "jamesplotts/cst/sw2",
+        "b": "jamesplotts/cst/ties-end",
+        "groupId": "sy-db",
+        "speedLimit": 10
+      },
+      "jamesplotts/cst/logs-turn": {
+        "a": "jamesplotts/cst/sw2",
+        "b": "jamesplotts/cst/logs-1",
+        "groupId": "sy-db",
+        "speedLimit": 10
+      },
+      "jamesplotts/cst/logs": {
+        "a": "jamesplotts/cst/logs-1",
+        "b": "jamesplotts/cst/logs-end",
+        "groupId": "sy-db",
+        "speedLimit": 10
+      }
+    }
+  },
+  "ops": {
+    "areas": {
+      "sylva": {
+        "industries": {
+          "captive-scott-ties": {
+            "name": "Captive Scott Tie Service",
+            "position": [
+              23700.0,
+              614.5,
+              -958.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "cst-logs": [
+                "jamesplotts/cst/logs|a|3.000",
+                "jamesplotts/cst/logs|b|3.000"
+              ],
+              "cst-ties": [
+                "jamesplotts/cst/ties|a|6.000",
+                "jamesplotts/cst/ties|b|3.000"
+              ]
+            },
+            "components": {
+              "logs": {
+                "kind": "IndustryUnloader",
+                "loadId": "rr/logs",
+                "carUnloadRate": 3600000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 297000.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "name": "Captive Scott Tie Service L2",
+                "trackSpans": [
+                  "cst-logs"
+                ]
+              },
+              "formula": {
+                "kind": "FormulaicIndustryComponent",
+                "inputTerms": [
+                  {
+                    "loadId": "rr/logs",
+                    "unitsPerDay": 396000.0
+                  }
+                ],
+                "outputTerms": [
+                  {
+                    "loadId": "rr/ties",
+                    "unitsPerDay": 198000.0
+                  }
+                ],
+                "name": "Captive Scott Tie Service",
+                "trackSpans": []
+              },
+              "ties-stock": {
+                "kind": "IndustryLoader",
+                "loadId": "rr/ties",
+                "carLoadRate": 2250000.0,
+                "productionRate": 0.0,
+                "maxStorage": 460000.0,
+                "orderAwayLoaded": false,
+                "orderEmpties": false,
+                "name": "Captive Scott Tie Service Stock",
+                "trackSpans": []
+              },
+              "ties": {
+                "kind": "IndustrySeller",
+                "loadId": "rr/ties",
+                "carLoadRate": 2250000.0,
+                "ledgerCategory": "MaintenanceOfWay",
+                "name": "Captive Scott Tie Service TO2",
+                "trackSpans": [
+                  "cst-ties"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

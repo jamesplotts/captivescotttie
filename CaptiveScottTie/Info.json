@@ -1,0 +1,12 @@
+{
+  "identifier": "jamesplotts/captive-scott-tie-service",
+  "version": "__VERSION__",
+  "name": "Captive Scott Tie Service",
+  "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/captivescotttie",
+  "description": "Two new spurs at the Scott Tie Plant in Sylva for captive service: bring your own log cars to the log track, and empty flatcars or gondolas to the tie track. About two log cars make a flatcar of ties, and each car of ties is billed to the railroad at the interchange price, handling included.",
+  "assemblies": ["CaptiveScottTie.dll"],
+  "dependencies": {
+    "required": ["rr/game >=0.6.0"]
+  }
+}
