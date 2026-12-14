@@ -437,12 +437,87 @@
         1.0
       ]
     },
+    "jamesplotts/cst/pad-tank-farm": {
+      "kind": "RectangleMask",
+      "sizeX": 16.0,
+      "sizeZ": 34.0,
+      "order": 0,
+      "radius": 4.0,
+      "falloff": 8.0,
+      "flattenHeightmap": true,
+      "biomeClass": 23,
+      "position": [
+        23550.312,
+        614.1,
+        -974.989
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/pad-ties-north": {
+      "kind": "RectangleMask",
+      "sizeX": 14.0,
+      "sizeZ": 118.0,
+      "order": 0,
+      "radius": 3.0,
+      "falloff": 5.5,
+      "flattenHeightmap": true,
+      "biomeClass": 23,
+      "position": [
+        23627.606,
+        614.12,
+        -958.641
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/pad-ties-south": {
+      "kind": "RectangleMask",
+      "sizeX": 10.5,
+      "sizeZ": 76.0,
+      "order": 0,
+      "radius": 3.0,
+      "falloff": 4.5,
+      "flattenHeightmap": true,
+      "biomeClass": 23,
+      "position": [
+        23659.561,
+        614.12,
+        -973.501
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
     "jamesplotts/cst/creosote-tank-1": {
       "kind": "Prop",
       "identifier": "rr/industrial-tank1",
       "position": [
         23556.822,
-        614.26,
+        614.12,
         -976.644
       ],
       "rotation": [
@@ -461,7 +536,7 @@
       "identifier": "rr/industrial-tank1-loader",
       "position": [
         23556.822,
-        614.26,
+        614.12,
         -976.644
       ],
       "rotation": [
@@ -480,7 +555,7 @@
       "identifier": "rr/industrial-tank1",
       "position": [
         23552.624,
-        614.26,
+        614.12,
         -977.571
       ],
       "rotation": [
@@ -499,7 +574,7 @@
       "identifier": "rr/industrial-tank1-loader",
       "position": [
         23552.624,
-        614.26,
+        614.12,
         -977.571
       ],
       "rotation": [
@@ -518,7 +593,7 @@
       "identifier": "rr/industrial-tank2",
       "position": [
         23544.612,
-        614.3,
+        614.1,
         -979.32
       ],
       "rotation": [
@@ -537,7 +612,7 @@
       "identifier": "rr/industrial-tank2",
       "position": [
         23539.339,
-        614.3,
+        614.1,
         -980.484
       ],
       "rotation": [
@@ -556,7 +631,7 @@
       "identifier": "rr/oil-supply-house",
       "position": [
         23567.344,
-        614.26,
+        614.12,
         -973.277
       ],
       "rotation": [
@@ -651,7 +726,7 @@
       "identifier": "rr/small-dump-truck",
       "position": [
         23676.19,
-        614.2,
+        613.95,
         -932.861
       ],
       "rotation": [

@@ -108,6 +108,48 @@ def build_objects():
         'rotation': [0.0, H_DEG, 0.0],
         'scale': [1.0, 1.0, 1.0],
     }
+    # Flat gravel pads right at the bottom of the track roadbed (y = 614.10..614.12, below
+    # the 614.48 railhead) so the tie rows, both canopy sheds, wheel loader bay, and vertical
+    # creosote tanks all sit on dead-level ground with zero mounds or sloping bases.
+    objs[P + 'pad-tank-farm'] = {
+        'kind': 'RectangleMask',
+        'sizeX': 16.0,    # v from 6.5 to 22.5
+        'sizeZ': 34.0,    # u from 143 to 177
+        'order': 0,
+        'radius': 4.0,
+        'falloff': 8.0,
+        'flattenHeightmap': True,
+        'biomeClass': 23,
+        'position': pos(160.0, 14.5, 614.10),
+        'rotation': [0.0, H_DEG, 0.0],
+        'scale': [1.0, 1.0, 1.0],
+    }
+    objs[P + 'pad-ties-north'] = {
+        'kind': 'RectangleMask',
+        'sizeX': 14.0,    # v from 6.8 to 20.8 (north toe of L2 roadbed to yard road)
+        'sizeZ': 118.0,   # u from 22 to 140 (east staging, wheel loader, green stacks & north canopy)
+        'order': 0,
+        'radius': 3.0,
+        'falloff': 5.5,
+        'flattenHeightmap': True,
+        'biomeClass': 23,
+        'position': pos(81.0, 13.8, 614.12),
+        'rotation': [0.0, H_DEG, 0.0],
+        'scale': [1.0, 1.0, 1.0],
+    }
+    objs[P + 'pad-ties-south'] = {
+        'kind': 'RectangleMask',
+        'sizeX': 10.5,    # v from -12.85 to -2.35 (south toe of TO2 roadbed, clear of main line)
+        'sizeZ': 76.0,    # u from 15 to 91 (treated tie stacks & south canopy)
+        'order': 0,
+        'radius': 3.0,
+        'falloff': 4.5,
+        'flattenHeightmap': True,
+        'biomeClass': 23,
+        'position': pos(53.0, -7.6, 614.12),
+        'rotation': [0.0, H_DEG, 0.0],
+        'scale': [1.0, 1.0, 1.0],
+    }
 
     # 3. Stock in-game buildings & creosote tank farm (100% stock rr/* assets)
     def prop(ident, u, v, y, rot_y):
@@ -120,13 +162,13 @@ def build_objects():
         }
 
     # Creosote tank-car unloading rack & storage tanks along C2 (exact Alarka 6.88 m track offset)
-    objs[P + 'creosote-tank-1']   = prop('rr/industrial-tank1',        154.0, 11.48, 614.26, H_DEG)
-    objs[P + 'creosote-loader-1'] = prop('rr/industrial-tank1-loader', 154.0, 11.48, 614.26, H_DEG)
-    objs[P + 'creosote-tank-2']   = prop('rr/industrial-tank1',        158.3, 11.48, 614.26, H_DEG)
-    objs[P + 'creosote-loader-2'] = prop('rr/industrial-tank1-loader', 158.3, 11.48, 614.26, H_DEG)
-    objs[P + 'creosote-tall-1']   = prop('rr/industrial-tank2',        166.5, 11.50, 614.30, H_DEG)
-    objs[P + 'creosote-tall-2']   = prop('rr/industrial-tank2',        171.9, 11.50, 614.30, H_DEG)
-    objs[P + 'creosote-pumphouse'] = prop('rr/oil-supply-house',       143.0, 12.50, 614.26, H_DEG)
+    objs[P + 'creosote-tank-1']   = prop('rr/industrial-tank1',        154.0, 11.48, 614.12, H_DEG)
+    objs[P + 'creosote-loader-1'] = prop('rr/industrial-tank1-loader', 154.0, 11.48, 614.12, H_DEG)
+    objs[P + 'creosote-tank-2']   = prop('rr/industrial-tank1',        158.3, 11.48, 614.12, H_DEG)
+    objs[P + 'creosote-loader-2'] = prop('rr/industrial-tank1-loader', 158.3, 11.48, 614.12, H_DEG)
+    objs[P + 'creosote-tall-1']   = prop('rr/industrial-tank2',        166.5, 11.50, 614.10, H_DEG)
+    objs[P + 'creosote-tall-2']   = prop('rr/industrial-tank2',        171.9, 11.50, 614.10, H_DEG)
+    objs[P + 'creosote-pumphouse'] = prop('rr/oil-supply-house',       143.0, 12.50, 614.12, H_DEG)
 
     # Plant buildings north of the yard road (west of t1's end at u=100.5)
     objs[P + 'treating-shed']     = prop('rr/wood-shaving-shed',       132.0, 33.50, 614.20, H_DEG)
@@ -135,7 +177,7 @@ def build_objects():
 
     # East yard office & parked dump truck near turnaround
     objs[P + 'plant-office']      = prop('rr/roadmaster-office',         6.0, 16.00, 614.20, H_DEG - 180.0)
-    objs[P + 'yard-dump-truck']   = prop('rr/small-dump-truck',         28.0, 28.50, 614.20, 215.0)
+    objs[P + 'yard-dump-truck']   = prop('rr/small-dump-truck',         28.0, 28.50, 613.95, 215.0)
 
     return objs, road_pts_uv
 

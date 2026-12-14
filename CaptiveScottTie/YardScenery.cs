@@ -466,25 +466,45 @@ namespace CaptiveScottTie
                 if (tr == null)
                     continue;
                 Vector3 w = WorldTransformer.GameToWorld(gamePos);
-                foreach (Terrain t in terrains)
+                if (TrySampleTerrain(terrains, ref w))
                 {
-                    if (t == null || t.terrainData == null)
-                        continue;
-                    Vector3 o = t.GetPosition();
-                    Vector3 size = t.terrainData.size;
-                    if (w.x < o.x || w.z < o.z || w.x > o.x + size.x || w.z > o.z + size.z)
-                        continue;
-                    float h = t.SampleHeight(w) + o.y;
-                    if (h > w.y - 3f && h < w.y + 4f)
-                    {
-                        w.y = h;
-                        tr.localPosition = WorldTransformer.WorldToGame(w);
-                    }
+                    tr.localPosition = WorldTransformer.WorldToGame(w);
                     snappedCount++;
-                    break;
                 }
             }
+
+            // Also ground our parked rr/small-dump-truck prop so its tires sit flush on terrain.
+            foreach (PropInstance prop in FindObjectsByType<PropInstance>(FindObjectsSortMode.None))
+            {
+                if (prop == null || prop.identifier != "rr/small-dump-truck")
+                    continue;
+                Vector3 g = WorldTransformer.WorldToGame(prop.transform.position);
+                if (Mathf.Abs(g.x - 23676f) > 25f || Mathf.Abs(g.z - (-933f)) > 25f)
+                    continue;
+                Vector3 w = prop.transform.position;
+                if (TrySampleTerrain(terrains, ref w))
+                    prop.transform.position = w;
+            }
+
             return snappedCount == _spawned.Count;
+        }
+
+        private static bool TrySampleTerrain(Terrain[] terrains, ref Vector3 worldPos)
+        {
+            foreach (Terrain t in terrains)
+            {
+                if (t == null || t.terrainData == null)
+                    continue;
+                Vector3 o = t.GetPosition();
+                Vector3 size = t.terrainData.size;
+                if (worldPos.x < o.x || worldPos.z < o.z || worldPos.x > o.x + size.x || worldPos.z > o.z + size.z)
+                    continue;
+                float h = t.SampleHeight(worldPos) + o.y;
+                if (h > worldPos.y - 3f && h < worldPos.y + 4f)
+                    worldPos.y = h;
+                return true;
+            }
+            return false;
         }
     }
 }

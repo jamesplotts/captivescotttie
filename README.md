@@ -51,6 +51,10 @@ Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build Cap
 
 ## Changelog
 
+### 0.2.2 (2026-12-13)
+- Added level gravel pads at track-roadbed elevation (`pad-tank-farm`, `pad-ties-north`, `pad-ties-south`) so the vertical creosote tanks, tie rows, canopy sheds, and wheel loader bay all sit on flat ground flush with the bottom of the roadbed.
+- Snapped the parked yard dump truck flush onto the terrain so it no longer floats above the ground.
+
 ### 0.2.1 (2026-12-13)
 - Added a yard access road branching off the highway west of C2, crossing the main line, and turning east into the tie plant yard.
 - Added stock in-game buildings and creosote unloading/storage infrastructure (tanks and unloading racks at C2, pump house, brick workshop, treating shed, tool shed, plant office, and parked dump truck) plus gravel yard clearing masks.
