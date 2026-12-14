@@ -51,6 +51,11 @@ Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build Cap
 
 ## Changelog
 
+### 0.2.3 (2026-12-13)
+- Fixed creosote pricing at Sylva Interchange and Load Broker (`$0.15/gal` + `$30` handling, e.g. `$1,430` per 9,333 gal catalog tank car) by setting `rr/creosote`'s `costPerUnit` directly on the `Load` object instead of patching `InterchangePricing.CostForQuantity` (which Mono JIT inlined).
+- Rounded the catalog tank-car gallon display for creosote to whole gallons (`9,333 gal` instead of `9,333.3 gal`).
+- Hardened TO2 labor billing (`$0.0004/lb`) against JIT inlining via Harmony transpilers on `IndustrySeller.Service` / `TryGetTarget` and a direct `BuildPanel` prefix.
+
 ### 0.2.2 (2026-12-13)
 - Added level gravel pads at track-roadbed elevation (`pad-tank-farm`, `pad-ties-north`, `pad-ties-south`) so the vertical creosote tanks, tie rows, canopy sheds, and wheel loader bay all sit on flat ground flush with the bottom of the roadbed.
 - Snapped the parked yard dump truck flush onto the terrain so it no longer floats above the ground.

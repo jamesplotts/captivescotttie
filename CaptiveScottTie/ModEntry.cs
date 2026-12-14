@@ -22,6 +22,7 @@ namespace CaptiveScottTie
             Dir = context.ModDirectory;
             _harmony = new Harmony(HarmonyId);
             _harmony.PatchAll(typeof(ModEntry).Assembly);
+            Billing.EnsureCreosotePrice();
         }
 
         public void OnModUnload()
@@ -34,6 +35,7 @@ namespace CaptiveScottTie
 
         public void OnWorldLoad()
         {
+            Billing.EnsureCreosotePrice();
             if (_host != null)
                 return;
             _host = new GameObject("CaptiveScottTie");
