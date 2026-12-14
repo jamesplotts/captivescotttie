@@ -230,5 +230,440 @@
         }
       }
     }
+  },
+  "objects": {
+    "jamesplotts/cst/plant-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "params": {
+        "points": {
+          "a": {
+            "position": [
+              2.516,
+              0.07,
+              -11.395
+            ],
+            "rotation": [
+              0.0,
+              347.55,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "b": {
+            "position": [
+              1.143,
+              -0.25,
+              -5.175
+            ],
+            "rotation": [
+              0.0,
+              347.55,
+              0.0
+            ],
+            "width": 6.2
+          },
+          "c": {
+            "position": [
+              0.0,
+              -0.49,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              347.55,
+              0.0
+            ],
+            "width": 6.2
+          },
+          "d": {
+            "position": [
+              -2.199,
+              -0.05,
+              9.96
+            ],
+            "rotation": [
+              0.0,
+              347.55,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "e": {
+            "position": [
+              -5.541,
+              0.05,
+              25.096
+            ],
+            "rotation": [
+              0.0,
+              12.0,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "f": {
+            "position": [
+              2.506,
+              0.05,
+              39.673
+            ],
+            "rotation": [
+              0.0,
+              60.0,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "g": {
+            "position": [
+              26.487,
+              0.05,
+              47.016
+            ],
+            "rotation": [
+              0.0,
+              77.55,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "h": {
+            "position": [
+              80.193,
+              0.0,
+              58.873
+            ],
+            "rotation": [
+              0.0,
+              77.55,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "i": {
+            "position": [
+              129.018,
+              0.0,
+              69.653
+            ],
+            "rotation": [
+              0.0,
+              77.55,
+              0.0
+            ],
+            "width": 6.5
+          },
+          "j": {
+            "position": [
+              157.551,
+              0.0,
+              74.928
+            ],
+            "rotation": [
+              0.0,
+              77.55,
+              0.0
+            ],
+            "width": 7.0
+          }
+        },
+        "yOffset": -0.08,
+        "renderMesh": false
+      },
+      "position": [
+        23531.758,
+        614.2,
+        -1011.549
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/pad-yard": {
+      "kind": "RectangleMask",
+      "sizeX": 56.0,
+      "sizeZ": 192.0,
+      "order": 0,
+      "radius": 4.0,
+      "falloff": 8.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        23612.7,
+        614.2,
+        -960.703
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/pad-crossing": {
+      "kind": "RectangleMask",
+      "sizeX": 28.0,
+      "sizeZ": 22.0,
+      "order": 0,
+      "radius": 3.0,
+      "falloff": 5.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        23531.93,
+        614.0,
+        -1012.33
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-tank-1": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank1",
+      "position": [
+        23556.822,
+        614.26,
+        -976.644
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-loader-1": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank1-loader",
+      "position": [
+        23556.822,
+        614.26,
+        -976.644
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-tank-2": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank1",
+      "position": [
+        23552.624,
+        614.26,
+        -977.571
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-loader-2": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank1-loader",
+      "position": [
+        23552.624,
+        614.26,
+        -977.571
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-tall-1": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank2",
+      "position": [
+        23544.612,
+        614.3,
+        -979.32
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-tall-2": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank2",
+      "position": [
+        23539.339,
+        614.3,
+        -980.484
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/creosote-pumphouse": {
+      "kind": "Prop",
+      "identifier": "rr/oil-supply-house",
+      "position": [
+        23567.344,
+        614.26,
+        -973.277
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/treating-shed": {
+      "kind": "Prop",
+      "identifier": "rr/wood-shaving-shed",
+      "position": [
+        23573.558,
+        614.2,
+        -950.399
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/brick-workshop": {
+      "kind": "Prop",
+      "identifier": "rr/brick-substation-medium",
+      "position": [
+        23549.907,
+        614.2,
+        -954.597
+      ],
+      "rotation": [
+        0.0,
+        257.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/tool-shed": {
+      "kind": "Prop",
+      "identifier": "rr/linemen-tool-shed",
+      "position": [
+        23593.519,
+        614.2,
+        -948.041
+      ],
+      "rotation": [
+        0.0,
+        167.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/plant-office": {
+      "kind": "Prop",
+      "identifier": "rr/roadmaster-office",
+      "position": [
+        23700.368,
+        614.2,
+        -940.324
+      ],
+      "rotation": [
+        0.0,
+        77.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/cst/yard-dump-truck": {
+      "kind": "Prop",
+      "identifier": "rr/small-dump-truck",
+      "position": [
+        23676.19,
+        614.2,
+        -932.861
+      ],
+      "rotation": [
+        0.0,
+        215.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
   }
 }

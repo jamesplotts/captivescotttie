@@ -12,6 +12,7 @@
     <GameAssembly Include="Core" />
     <GameAssembly Include="UnityEngine" />
     <GameAssembly Include="UnityEngine.CoreModule" />
+    <GameAssembly Include="UnityEngine.TerrainModule" />
     <GameAssembly Include="UnityEngine.IMGUIModule" />
     <GameAssembly Include="UnityEngine.TextRenderingModule" />
     <GameAssembly Include="UnityEngine.AudioModule" />
@@ -28,6 +29,13 @@
   <ItemGroup>
     <PackExtra Include="../Scripts/Data.rl" TargetPath="Scripts/Data.rl" />
     <PackExtra Include="../Data/Map.json" TargetPath="Data/Map.json" />
+    <PackExtra Include="../Data/YardScenery.txt" TargetPath="Data/YardScenery.txt" />
+    <PackExtra Include="../Models/tie-stack-green.obj" TargetPath="Models/tie-stack-green.obj" />
+    <PackExtra Include="../Models/tie-stack-treated.obj" TargetPath="Models/tie-stack-treated.obj" />
+    <PackExtra Include="../Models/tie-stack-low.obj" TargetPath="Models/tie-stack-low.obj" />
+    <PackExtra Include="../Models/wheel-loader.obj" TargetPath="Models/wheel-loader.obj" />
+    <PackExtra Include="../Models/tie-canopy.obj" TargetPath="Models/tie-canopy.obj" />
+    <PackExtra Include="../Models/yard-light-pole.obj" TargetPath="Models/yard-light-pole.obj" />
   </ItemGroup>
 
   <ItemGroup>

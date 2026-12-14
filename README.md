@@ -1,5 +1,9 @@
 # Captive Scott Tie Service
 
+**Download:** [railroadermods.com/mod/captivescotttie](https://railroadermods.com/mod/captivescotttie) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
+
+![Captive Scott Tie Service yard at Sylva](docs/overview.jpg)
+
 A Railroader 0.6 mod: make your own ties at the Scott Tie Plant in Sylva.
 
 Requires **[Load Broker](https://github.com/jamesplotts/loadbroker)** to order creosote tank cars from Sylva Interchange.
@@ -28,6 +32,12 @@ The **Buy** choice on an empty car shows the labor charge for that car. If the r
 
 This is separate from the Scott Tie Plant's own contract traffic and tracks, which are unchanged.
 
+## Scenery & Yard Access
+
+- **Access road & crossing:** A new road branches off the highway along the main line, crosses the main line west of C2's bumper, and sweeps east through the middle of the tie plant yard (compatible with Cruisin' traffic and crossing stops).
+- **Plant buildings & tank farm:** Creosote tank-car unloading racks, bulk creosote storage tanks, and a pump house alongside C2; brick workshop, treating shed, tool shed, yard office, and parked dump truck built from stock in-game assets.
+- **Tie yard, canopies & lighting:** Rows of open-crib green oak seasoning tie stacks and bundled dark creosote-treated tie stacks sheltered under two illuminated heavy-timber canopy sheds, a 1950s yellow wheel loader carrying a bundle of ties, and nine gooseneck yard light poles that switch on automatically at dusk and off at dawn.
+
 ## Install
 
 1. Install **[Load Broker](https://github.com/jamesplotts/loadbroker)**.
@@ -40,6 +50,11 @@ This is separate from the Scott Tie Plant's own contract traffic and tracks, whi
 Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build CaptiveScottTie/CaptiveScottTie.csproj` (Debug deploys to the `ModDevDir` in `Paths.user`; `-c Release` makes `bin/CaptiveScottTie_<version>.zip`). `tools/design.py` lays out the track and `tools/frogcheck.py` checks the switches.
 
 ## Changelog
+
+### 0.2.1 (2026-12-13)
+- Added a yard access road branching off the highway west of C2, crossing the main line, and turning east into the tie plant yard.
+- Added stock in-game buildings and creosote unloading/storage infrastructure (tanks and unloading racks at C2, pump house, brick workshop, treating shed, tool shed, plant office, and parked dump truck) plus gravel yard clearing masks.
+- Added procedural rows of green oak seasoning tie stacks and dark creosote-treated tie stacks under two illuminated heavy-timber canopy sheds, a 1950s yellow wheel loader carrying ties, and nine dusk-to-dawn gooseneck yard light poles.
 
 ### 0.2.0 (2026-12-13)
 - Extended the L2 spur one car length west and added **C2 (`cst-creosote`)**, a dedicated creosote unloader (`16,000 gal` storage, `64,000 gal/day` unload rate), replacing the shared-tank hook into the main Scott Tie Plant.
