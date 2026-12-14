@@ -3,8 +3,9 @@ using Railroader.Modding;
 
 namespace CaptiveScottTie
 {
-    // Entry point for Railroader's built-in mod loader (0.6+). The spurs and the industry come
-    // from Data/Map.json (merged by Scripts/Data.rl); this DLL only adjusts the billing.
+    // Entry point for Railroader's built-in mod loader (0.6+). The spurs, captive industry and
+    // Sylva Interchange creosote supplier come from Data/Map.json (merged by Scripts/Data.rl);
+    // this DLL prices creosote at the interchange and sets the captive tie labor charge on TO2.
     public sealed class ModEntry : IModEntryPoint
     {
         internal static IModLogger Log;

@@ -60,6 +60,18 @@
           257.55,
           0.0
         ]
+      },
+      "jamesplotts/cst/creosote-end": {
+        "position": [
+          23546.588,
+          614.48,
+          -985.95
+        ],
+        "rotation": [
+          0.0,
+          257.55,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -92,6 +104,12 @@
         "b": "jamesplotts/cst/logs-end",
         "groupId": "sy-db",
         "speedLimit": 10
+      },
+      "jamesplotts/cst/creosote": {
+        "a": "jamesplotts/cst/logs-end",
+        "b": "jamesplotts/cst/creosote-end",
+        "groupId": "sy-db",
+        "speedLimit": 10
       }
     }
   },
@@ -99,6 +117,21 @@
     "areas": {
       "sylva": {
         "industries": {
+          "sylva-interchange": {
+            "components": {
+              "creosote": {
+                "kind": "InterchangedIndustryLoader",
+                "loadId": "rr/creosote",
+                "ledgerCategory": "MaintenanceOfWay",
+                "name": "Carolina Chemical Co.",
+                "trackSpans": [
+                  "Pfaj",
+                  "Pin7",
+                  "P7ec"
+                ]
+              }
+            }
+          },
           "captive-scott-ties": {
             "name": "Captive Scott Tie Service",
             "position": [
@@ -111,6 +144,10 @@
               "cst-logs": [
                 "jamesplotts/cst/logs|a|3.000",
                 "jamesplotts/cst/logs|b|3.000"
+              ],
+              "cst-creosote": [
+                "jamesplotts/cst/creosote|a|0.500",
+                "jamesplotts/cst/creosote|b|2.000"
               ],
               "cst-ties": [
                 "jamesplotts/cst/ties|a|6.000",
@@ -129,6 +166,19 @@
                 "name": "Captive Scott Tie Service L2",
                 "trackSpans": [
                   "cst-logs"
+                ]
+              },
+              "creosote": {
+                "kind": "IndustryUnloader",
+                "loadId": "rr/creosote",
+                "carUnloadRate": 64000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 16000.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "name": "Captive Scott Tie Service C2",
+                "trackSpans": [
+                  "cst-creosote"
                 ]
               },
               "formula": {

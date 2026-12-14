@@ -15,7 +15,7 @@ def node(x,z,y,h): return {'position':[round(x,3),round(y,3),round(z,3)],'rotati
 args=dict(a.split('=') for a in sys.argv[1:])
 L1=float(args.get('L1',48)); H1=float(args.get('H1',263.5))   # first leg off the lead
 L2=float(args.get('L2',36))                                    # on to the logs switch
-TIES=float(args.get('TIES',95)); LOGS=float(args.get('LOGS',90)); OFF=float(args.get('OFF',4.6)); LS=float(args.get('LS',46))
+TIES=float(args.get('TIES',95)); LOGS=float(args.get('LOGS',90)); CREO=float(args.get('CREO',18)); OFF=float(args.get('OFF',4.6)); LS=float(args.get('LS',46))
 f=fwd(270.9019)
 # c1: end of the curve off the lead
 D1=float(args.get("D1",266)); c1x,c1z=sw[0]+fwd(D1)[0]*L1, sw[2]+fwd(D1)[1]*L1
@@ -30,9 +30,11 @@ r=right(H)
 lx,lz=c2x+fe[0]*LS+r[0]*OFF, c2z+fe[1]*LS+r[1]*OFF
 nodes[P+'logs-1']=node(lx,lz,float(args.get('YE',615.2)),H)
 nodes[P+'logs-end']=node(lx+fe[0]*LOGS,lz+fe[1]*LOGS,float(args.get('YE',615.2)),H)
+nodes[P+'creosote-end']=node(lx+fe[0]*(LOGS+CREO),lz+fe[1]*(LOGS+CREO),float(args.get('YE',615.2)),H)
 segs={P+'lead':{'a':SW,'b':P+'c1'}, P+'lead2':{'a':P+'c1','b':P+'sw2'},
       P+'ties':{'a':P+'sw2','b':P+'ties-end'},
-      P+'logs-turn':{'a':P+'sw2','b':P+'logs-1'}, P+'logs':{'a':P+'logs-1','b':P+'logs-end'}}
+      P+'logs-turn':{'a':P+'sw2','b':P+'logs-1'}, P+'logs':{'a':P+'logs-1','b':P+'logs-end'},
+      P+'creosote':{'a':P+'logs-end','b':P+'creosote-end'}}
 allN=dict(N); allN.update(nodes)
 def radius(pts):
     r=1e9
