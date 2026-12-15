@@ -51,6 +51,9 @@ Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build Cap
 
 ## Changelog
 
+### 0.2.4 (2026-12-14)
+- Flipped the switch stand on node `N7j8` (`flipSwitchStand: true`) so the switch stand and selector sit on the north (plant) side of the lead instead of in the main line.
+
 ### 0.2.3 (2026-12-13)
 - Fixed creosote pricing at Sylva Interchange and Load Broker (`$0.15/gal` + `$30` handling, e.g. `$1,430` per 9,333 gal catalog tank car) by setting `rr/creosote`'s `costPerUnit` directly on the `Load` object instead of patching `InterchangePricing.CostForQuantity` (which Mono JIT inlined).
 - Rounded the catalog tank-car gallon display for creosote to whole gallons (`9,333 gal` instead of `9,333.3 gal`).

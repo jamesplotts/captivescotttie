@@ -1,6 +1,9 @@
 {
   "graph": {
     "nodes": {
+      "N7j8": {
+        "flipSwitchStand": true
+      },
       "jamesplotts/cst/c1": {
         "position": [
           23764.298,

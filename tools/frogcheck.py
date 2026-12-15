@@ -12,7 +12,7 @@ if sys.argv[1:]==['chilly']:
     CHECK=[('N2qd','N5r2','jamesplotts/wsr/c0'),('jamesplotts/wsr/cx','N3dmxsgyp','jamesplotts/wsr/c6')]
 else:
     mod=json.load(open('Data/Map.json'))['graph']
-    for k,v in mod['nodes'].items(): N[k]=v
+    for k,v in mod['nodes'].items(): N[k]={**N.get(k,{}),**v}
     CHECK=[('N7j8','Nwvy','jamesplotts/cst/c1'),('jamesplotts/cst/sw2','jamesplotts/cst/ties-end','jamesplotts/cst/logs-1')]
 for SW,LEG,NEW in CHECK:
  print('switch',SW)
