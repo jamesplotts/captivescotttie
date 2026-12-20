@@ -1,5 +1,7 @@
 # Captive Scott Tie Service
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 **Download:** [railroadermods.com/mod/captivescotttie](https://railroadermods.com/mod/captivescotttie) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
 
 ![Captive Scott Tie Service yard at Sylva](docs/overview.jpg)
@@ -85,4 +87,4 @@ Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build Cap
 
 ## License
 
-MIT
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
