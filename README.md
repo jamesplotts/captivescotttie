@@ -53,6 +53,9 @@ Copy `Paths.user.example` to `Paths.user`, set `GameDir`, then `dotnet build Cap
 
 ## Changelog
 
+### 0.2.5 (2026-12-22)
+- Added a wooden-plank timber grade crossing deck (flush with the steel railheads with flangeway slots and beveled outer approach ramps) plus twin wooden railroad crossbuck signs at the main-line road crossing west of C2.
+
 ### 0.2.4 (2026-12-14)
 - Flipped the switch stand on node `N7j8` (`flipSwitchStand: true`) so the switch stand and selector sit on the north (plant) side of the lead instead of in the main line.
 

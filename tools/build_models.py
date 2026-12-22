@@ -302,6 +302,77 @@ def yard_light_pole():
     return mb
 
 
+def add_crossbuck_blade(mb, mat, cx, cy, cz, length=1.18, width=0.18, thick=0.036, angle_deg=45.0):
+    """Flat rectangular sign board lying in the Y-Z plane (facing +/-X), rotated around X."""
+    a = math.radians(angle_deg)
+    ca, sa = math.cos(a), math.sin(a)
+    hl, hw, ht = length / 2.0, width / 2.0, thick / 2.0
+
+    def pt(dx, dl, dw):
+        return (cx + dx, cy + dl * ca - dw * sa, cz + dl * sa + dw * ca)
+
+    # 8 corners: front (-ht) and back (+ht)
+    f0 = pt(-ht, -hl, -hw); f1 = pt(-ht,  hl, -hw); f2 = pt(-ht,  hl,  hw); f3 = pt(-ht, -hl,  hw)
+    b0 = pt( ht, -hl, -hw); b1 = pt( ht,  hl, -hw); b2 = pt( ht,  hl,  hw); b3 = pt( ht, -hl,  hw)
+    ctr = (cx, cy, cz)
+    mb.add_quad(mat, f0, f3, f2, f1, check_center=ctr)
+    mb.add_quad(mat, b0, b1, b2, b3, check_center=ctr)
+    mb.add_quad(mat, f0, f1, b1, b0, check_center=ctr)
+    mb.add_quad(mat, f3, b3, b2, f2, check_center=ctr)
+    mb.add_quad(mat, f0, b0, b3, f3, check_center=ctr)
+    mb.add_quad(mat, f1, f2, b2, b1, check_center=ctr)
+
+
+def grade_crossing():
+    """Wooden-plank railroad grade crossing deck + twin wooden crossbuck signs.
+    Origin at railhead center (Z=0 = top of railhead). +Y runs along track, +X runs across track
+    (along the road). Standard gauge rails sit at X = +/-0.7555 m (inside +/-0.7175, outside +/-0.7935)."""
+    mb = MeshBuilder()
+    half_y = 3.70       # 7.4 m crossing width (spans 6.2 m road + 0.6 m margin each side)
+    bevel_y = 3.92      # beveled timber ends along the track
+    top_z = -0.015      # 1.5 cm below top of steel railhead (clears wheel flanges cleanly)
+    bot_z = -0.25       # buried cleanly into ballast/roadbed
+
+    # 1. Center crossing timbers between the rails (X = -0.635 .. +0.635, leaving 8.2 cm flangeways)
+    for i in range(5):
+        xc = -0.50 + i * 0.25
+        pw = 0.232
+        mat = 'crossing_wood' if i % 2 == 0 else 'tie_creo_a'
+        mb.add_box(mat, xc - pw / 2, xc + pw / 2, -half_y, half_y, bot_z, top_z)
+        # Beveled timber ends at +/-Y
+        mb.add_ramp_box(mat, xc - pw / 2, xc + pw / 2,  half_y,  bevel_y, top_z, -0.17, 0.08, axis='y')
+        mb.add_ramp_box(mat, xc - pw / 2, xc + pw / 2, -bevel_y, -half_y, -0.17, top_z, 0.08, axis='y')
+
+    # 2. Outer crossing timbers outside both rails (|X| = 0.815 .. 1.655) + gravel-edge approach ramps
+    for s in (-1, 1):
+        for j in range(3):
+            xc = s * (0.945 + j * 0.275)
+            pw = 0.255
+            mat = 'crossing_wood' if j % 2 == 0 else 'tie_creo_a'
+            mb.add_box(mat, xc - pw / 2, xc + pw / 2, -half_y, half_y, bot_z, top_z)
+            mb.add_ramp_box(mat, xc - pw / 2, xc + pw / 2,  half_y,  bevel_y, top_z, -0.17, 0.08, axis='y')
+            mb.add_ramp_box(mat, xc - pw / 2, xc + pw / 2, -bevel_y, -half_y, -0.17, top_z, 0.08, axis='y')
+        # Sloped outer timber apron tapering smoothly down to the gravel road surface
+        if s > 0:
+            mb.add_ramp_box('crossing_wood', 1.63, 2.35, -half_y, half_y, top_z - 0.01, -0.22, 0.09, axis='x')
+        else:
+            mb.add_ramp_box('crossing_wood', -2.35, -1.63, -half_y, half_y, -0.22, top_z - 0.01, 0.09, axis='x')
+
+    # 3. Twin wooden Railroad Crossbuck signs on right-hand approach sides of the crossing
+    for sx, sy in ((-3.30, -4.25), (3.30, 4.25)):
+        # Weathered timber post (planted 0.55 m deep so it never floats on the road shoulder)
+        mb.add_box('canopy_timber', sx - 0.07, sx + 0.07, sy - 0.07, sy + 0.07, -0.55, 3.05)
+        mb.add_box('dark', sx - 0.08, sx + 0.08, sy - 0.08, sy + 0.08, 3.03, 3.09)  # post cap
+        # Crossed white X-blades facing approaching road traffic (along +/-X)
+        bx = sx + (0.09 if sx > 0 else -0.09)
+        add_crossbuck_blade(mb, 'sign_white', bx, sy, 2.55, angle_deg=45.0)
+        add_crossbuck_blade(mb, 'sign_white', bx + (0.038 if sx > 0 else -0.038), sy, 2.55, angle_deg=-45.0)
+        # Center mounting bolt plate
+        mb.add_box('dark', sx - 0.09 if sx > 0 else sx - 0.16, sx + 0.16 if sx > 0 else sx + 0.09, sy - 0.05, sy + 0.05, 2.50, 2.60)
+
+    return mb
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     specs = [
@@ -311,6 +382,7 @@ if __name__ == '__main__':
         ('wheel-loader.obj', wheel_loader()),
         ('tie-canopy.obj', tie_canopy()),
         ('yard-light-pole.obj', yard_light_pole()),
+        ('grade-crossing.obj', grade_crossing()),
     ]
     for fn, mb in specs:
         path = os.path.join(OUT, fn)

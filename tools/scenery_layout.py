@@ -258,7 +258,8 @@ def build_yard_scenery():
 
 def verify_clearances(objs, road_pts_uv, scenery_items, map_data):
     allN = dict(N)
-    allN.update(map_data['graph']['nodes'])
+    for k, v in map_data['graph']['nodes'].items():
+        allN[k] = {**allN.get(k, {}), **v}
     allS = dict(S)
     allS.update(map_data['graph']['segments'])
 
@@ -329,12 +330,15 @@ def main():
     print(f"Updated {MAP_PATH} with {len(objs)} objects.")
 
     scenery_items = build_yard_scenery()
+    # Exact timber grade crossing + crossbucks locked to Stky0cg9c at the road intersection
+    # (exact railhead world position, WSW heading 257.614 deg, pitch +0.639 deg).
     with open(SCENERY_PATH, 'w') as f:
-        f.write('# model x y z yaw\n')
+        f.write('# model x y z yaw [pitch]\n')
         for m, u, v, y, ry in scenery_items:
             x, z = xz(u, v)
             f.write(f'{m} {x:.3f} {y:.3f} {z:.3f} {ry:.2f}\n')
-    print(f"Wrote {SCENERY_PATH} with {len(scenery_items)} items.")
+        f.write('grade-crossing 23531.833 613.711 -1011.535 257.61 0.64\n')
+    print(f"Wrote {SCENERY_PATH} with {len(scenery_items) + 1} items.")
 
     verify_clearances(objs, road_pts_uv, scenery_items, map_data)
 

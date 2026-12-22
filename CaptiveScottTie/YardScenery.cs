@@ -21,12 +21,14 @@ namespace CaptiveScottTie
             public readonly string Model;
             public readonly Vector3 Pos;
             public readonly float Yaw;
+            public readonly float Pitch;
 
-            public Placement(string model, Vector3 pos, float yaw)
+            public Placement(string model, Vector3 pos, float yaw, float pitch = 0f)
             {
                 Model = model;
                 Pos = pos;
                 Yaw = yaw;
+                Pitch = pitch;
             }
         }
 
@@ -194,6 +196,8 @@ namespace CaptiveScottTie
                 "tie_oak_b"      => (new Color(0.46f, 0.35f, 0.23f), 0.08f, 0.00f),
                 "tie_creo_a"     => (new Color(0.15f, 0.11f, 0.09f), 0.14f, 0.00f),
                 "tie_creo_b"     => (new Color(0.10f, 0.08f, 0.07f), 0.16f, 0.00f),
+                "crossing_wood"  => (new Color(0.22f, 0.18f, 0.14f), 0.12f, 0.00f),
+                "sign_white"     => (new Color(0.92f, 0.91f, 0.87f), 0.18f, 0.00f),
                 "band_iron"      => (new Color(0.24f, 0.24f, 0.25f), 0.35f, 0.55f),
                 "canopy_timber"  => (new Color(0.24f, 0.18f, 0.13f), 0.10f, 0.00f),
                 "canopy_roof"    => (new Color(0.22f, 0.23f, 0.24f), 0.28f, 0.45f),
@@ -249,7 +253,8 @@ namespace CaptiveScottTie
                 float y = float.Parse(parts[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(parts[3], CultureInfo.InvariantCulture);
                 float yaw = float.Parse(parts[4], CultureInfo.InvariantCulture);
-                placements.Add(new Placement(parts[0], new Vector3(x, y, z), yaw));
+                float pitch = parts.Length >= 6 ? float.Parse(parts[5], CultureInfo.InvariantCulture) : 0f;
+                placements.Add(new Placement(parts[0], new Vector3(x, y, z), yaw, pitch));
             }
 
             int idx = 0;
@@ -261,7 +266,7 @@ namespace CaptiveScottTie
                 var go = new GameObject($"{p.Model}_{idx++}") { layer = _layer };
                 go.transform.SetParent(_root, false);
                 go.transform.localPosition = p.Pos;
-                go.transform.localRotation = Quaternion.Euler(0f, p.Yaw, 0f);
+                go.transform.localRotation = Quaternion.Euler(p.Pitch, p.Yaw, 0f);
                 go.AddComponent<MeshFilter>().sharedMesh = om.Mesh;
                 var mr = go.AddComponent<MeshRenderer>();
 
@@ -282,7 +287,9 @@ namespace CaptiveScottTie
                     mr.sharedMaterials = BuildMaterialArray(om, null, null);
                 }
 
-                _spawned.Add((go.transform, p.Pos));
+                // Grade crossing stays locked to the exact track railhead elevation & pitch.
+                if (p.Model != "grade-crossing")
+                    _spawned.Add((go.transform, p.Pos));
             }
             ModEntry.Log?.Info($"Captive Scott Tie: placed {_spawned.Count} yard scenery props ({_lights.Count} dusk-to-dawn light circuits).");
         }

@@ -1,4 +1,4 @@
-# model x y z yaw
+# model x y z yaw [pitch]
 tie-stack-treated 23693.350 614.350 -964.198 254.75
 tie-stack-treated 23693.583 614.250 -968.038 259.79
 tie-stack-treated 23688.467 614.350 -965.276 257.55
@@ -73,3 +73,4 @@ yard-light-pole 23637.334 614.250 -951.680 167.55
 yard-light-pole 23665.652 614.250 -945.428 167.55
 yard-light-pole 23690.387 614.200 -941.503 122.55
 yard-light-pole 23630.346 614.250 -984.969 347.55
+grade-crossing 23531.833 613.711 -1011.535 257.61 0.64

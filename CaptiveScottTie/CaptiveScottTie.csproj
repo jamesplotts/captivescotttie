@@ -36,6 +36,7 @@
     <PackExtra Include="../Models/wheel-loader.obj" TargetPath="Models/wheel-loader.obj" />
     <PackExtra Include="../Models/tie-canopy.obj" TargetPath="Models/tie-canopy.obj" />
     <PackExtra Include="../Models/yard-light-pole.obj" TargetPath="Models/yard-light-pole.obj" />
+    <PackExtra Include="../Models/grade-crossing.obj" TargetPath="Models/grade-crossing.obj" />
   </ItemGroup>
 
   <ItemGroup>
